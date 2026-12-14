@@ -84,7 +84,7 @@ services:
     restart: always
   metube:
     container_name: metube
-    image: ghcr.io/alexta69/metube:2026.12.08@sha256:7d9fb5ca18753f59b9f1f932f1a4316b102193ae3dadf35e2bcb7b06467a1182
+    image: ghcr.io/alexta69/metube:2026.12.14@sha256:cc363cb533d73651ccccd03f80dda4458226ae4708eef6bb9e663cbb6c2dfe8e
     restart: unless-stopped
     volumes:
       - "${DOCKER_VOLUMES}/metube/downloads:/downloads"

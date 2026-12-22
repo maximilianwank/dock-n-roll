@@ -40,6 +40,9 @@ tar -cz -C "$(dirname "$DOCKER_VOLUMES")" \
   --exclude="metube/downloads" \
   --exclude="pihole/pihole/pihole-FTL.db" \
   "$(basename "$DOCKER_VOLUMES")" \
+  -C "$REPO_DIR" \
+  docker-compose.yml \
+  .env \
 | gpg --batch --yes --passphrase "$BACKUP_PASSWORD" -c > "$BACKUP_FILE"
 echo "Encrypted backup: $BACKUP_FILE"
 

@@ -27,6 +27,7 @@ services:
       - "318:318"  # Radicale
       - "319:319"  # Beszel
       - "320:320"  # Speedtest
+      - "321:321"  # Forgejo
     volumes:
       - "${DOCKER_VOLUMES}/caddy/Caddyfile:/etc/caddy/Caddyfile"
       - "${DOCKER_VOLUMES}/caddy/config:/config"
@@ -128,3 +129,25 @@ services:
     restart: always
     environment:
       MODE: standalone
+    dns:
+      - 8.8.8.8
+  forgejo:
+    container_name: forgejo
+    image: codeberg.org/forgejo/forgejo:17@sha256:cc87192575a363d76959d00d45a59d6412e965b48f06d43dca326fbbfaa0a8c5
+    restart: always
+    ports:
+      - "222:22"  # Git over SSH, bypasses Caddy.
+    volumes:
+      - "${DOCKER_VOLUMES}/forgejo:/data"
+    environment:
+      USER_UID: "${FORGEJO_UID}"
+      USER_GID: "${FORGEJO_GID}"
+      FORGEJO__server__DOMAIN: "${FORGEJO_HOSTNAME}"
+      FORGEJO__server__ROOT_URL: "${DOMAIN}:321"
+      FORGEJO__server__SSH_DOMAIN: "${FORGEJO_HOSTNAME}"
+      FORGEJO__server__SSH_PORT: "222"
+      FORGEJO__server__SSH_LISTEN_PORT: "22"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__service__REQUIRE_SIGNIN_VIEW: "true"
+    dns:
+      - 8.8.8.8

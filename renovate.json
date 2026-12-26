@@ -16,7 +16,7 @@
     },
     {
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["postgres", "odoo"],
+      "matchPackageNames": ["postgres", "odoo", "codeberg.org/forgejo/forgejo"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     }

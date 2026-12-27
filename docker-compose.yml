@@ -57,7 +57,7 @@ services:
       - 8.8.8.8
   odoo:
     container_name: odoo
-    image: odoo:18@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c431c632a2aa
+    image: odoo:18@sha256:ab5b3f619bb465b4474277ceb0f66e24a4b2c367e9c23e63a738eac49a76e8f4
     depends_on:
       - postgres
     environment:

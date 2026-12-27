@@ -161,17 +161,9 @@ If the Docker container charts are empty or missing, see [this guide](https://be
 
 ### :octocat: Forgejo
 
-Self-hosted Git forge, reachable at `${DOMAIN}:321`. Web traffic goes through Caddy; Git over SSH connects directly to host port `222`.
-
-**First start:** the data directory must be writable by the UID/GID in `FORGEJO_UID`/`FORGEJO_GID`:
+The data directory must be writable by the UID/GID in `FORGEJO_UID`/`FORGEJO_GID`:
 
 ```bash
 mkdir -p "$DOCKER_VOLUMES/forgejo"
 sudo chown -R "$FORGEJO_UID:$FORGEJO_GID" "$DOCKER_VOLUMES/forgejo"
 ```
-
-Then open `${DOMAIN}:321` and finish the onboarding form (SQLite is preconfigured; registration is disabled, so create the admin account there).
-
-**Git over SSH:** clone URLs use `ssh://git@${FORGEJO_HOSTNAME}:222/...`. Add the host key fingerprint from the Forgejo admin panel to your client before the first push.
-
-**Upgrades:** Forgejo only supports one major version jump at a time. Renovate is configured to skip major bumps — upgrade manually following the [upgrade guide](https://forgejo.org/docs/latest/admin/upgrade/).
